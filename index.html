@@ -440,7 +440,10 @@ function list(){
  const rs=subset.filter(q=>q.b===b).map(read);
  return '<button class="atile btn"><img alt="" src="'+b.img+'"><span>'+(fav(b)?'★ ':'')+(names?b.a[0]:b.group+' '+String(buildings.indexOf(b)+1).padStart(2,'0'))+'<br><small>直近の正解 '+rs.filter(r=>r.last).length+' / '+rs.length+'問</small></span>›</button>'+photoInfo(b)
  }).join(''):'<p>該当する問題がありません。</p>';
- Array.from($('alist').querySelectorAll('.atile')).forEach((el,i)=>el.onclick=()=>start(subset.filter(q=>q.b===shown[i])))
+ Array.from($('alist').querySelectorAll('.atile')).forEach((el,i)=>el.onclick=()=>{
+   const ordered=shown.slice(i).concat(shown.slice(0,i));
+   start(ordered.flatMap(building=>subset.filter(q=>q.b===building)))
+ })
 }
 ['akind','astatus'].forEach(id=>$(id).onchange=list);$('afind').oninput=list;
 $('anames').onclick=()=>{names=!names;$('anames').textContent=names?'建築名を隠す':'建築名を表示';list()};
@@ -472,7 +475,7 @@ function ask(){
  try{localStorage.setItem(q.id,JSON.stringify({n:(r.n||0)+1,c:(r.c||0)+Number(ok),last:ok}))}catch{warn='記録を保存できませんでした。'}
  btns.forEach((v,j)=>{v.disabled=true;if(options[j]===answer){v.classList.add('win');v.prepend('正解　')}else if(i===j){v.classList.add('lose');v.prepend('選択　')}});
  const last=pos+1===queue.length;
- $('ares').innerHTML='<div class="panel"><b style="color:var(--'+(ok?'green':'red')+')">'+(ok?'正解！':'不正解　正解は'+('①②③④'[options.indexOf(answer)]))+'</b>　'+warn+'<h2>'+b.a[0]+'</h2><small>'+b.place+' ／ '+b.a[1]+'</small><p><b>'+b.a[2]+'</b><br>'+b.note+'</p>'+(b.id===18?'<p>関連出題　平成14年・学科Ⅰ</p>':'')+'<small>写真（縮小・WebP変換） '+b.credit+'　<a target="_blank" rel="noopener" href="'+b.src+'">Wikimedia Commons</a> · <a target="_blank" rel="noopener" href="'+b.url+'">'+b.license+'</a></small></div><div class="arow"><b>今回 '+score+' / '+(pos+1)+'問正解</b><button id="anext" class="btn primary">'+(last?'一覧へ戻る':'次の問題 ›')+'</button></div>';
+ $('ares').innerHTML='<div class="arow"><b>今回 '+score+' / '+(pos+1)+'問正解</b><button id="anext" class="btn primary">'+(last?'一覧へ戻る':(queue[pos+1].b!==b?'次の建物へ ›':'次の問題 ›'))+'</button></div><div class="panel"><b style="color:var(--'+(ok?'green':'red')+')">'+(ok?'正解！':'不正解　正解は'+('①②③④'[options.indexOf(answer)]))+'</b>　'+warn+'<h2>'+b.a[0]+'</h2><small>'+b.place+' ／ '+b.a[1]+'</small><p><b>'+b.a[2]+'</b><br>'+b.note+'</p>'+(b.id===18?'<p>関連出題　平成14年・学科Ⅰ</p>':'')+'<small>写真（縮小・WebP変換） '+b.credit+'　<a target="_blank" rel="noopener" href="'+b.src+'">Wikimedia Commons</a> · <a target="_blank" rel="noopener" href="'+b.url+'">'+b.license+'</a></small></div>';
  if(q.byText){$('apic').style.display='block';$('ares').querySelector('h2').after($('apic'))}
  if(k===1&&family>=0){
  const ref=$('ares').querySelector('small');
@@ -481,7 +484,7 @@ function ask(){
  ref.nextElementSibling.after(hint)
  }
  $('anext').onclick=()=>{if(last){back();if(q.focus) refreshFocus()}else{pos++;ask()}};
- $('ares').scrollIntoView({block:'nearest'})
+ $('anext').parentElement.scrollIntoView({block:'nearest'})
  });
  window.scrollTo(0,0)
 }
