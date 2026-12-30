@@ -1362,6 +1362,15 @@ body.planOnly :is(#mainStudy,header,#fc,#architecture),#plan[hidden]{display:non
 #plan progress{width:100%;accent-color:#54d4b8;height:8px;margin:6px 0}
 #plan .score input{width:55px;margin-left:6px}
 #plan .notice{background:#fff4d8;padding:10px;border-radius:8px}
+html[data-theme="dark"] #plan{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] #plan :is(.top,article){background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+html[data-theme="dark"] #plan :is(button,select,input,textarea,a){background:var(--input);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] #plan :is(.top button.on,button.on){background:#306bd2;border-color:#306bd2;color:white}
+html[data-theme="dark"] #plan :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+html[data-theme="dark"] #plan small{color:var(--muted)}
+html[data-theme="dark"] #plan .notice{background:#302a20;color:#e5c995}
+html[data-theme="dark"] #plan progress{accent-color:var(--blue)}
+html[data-theme="dark"] #plan :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 <button id="openPlan" type="button" class="btn">学習管理</button>
 <section id="plan" aria-label="学習管理" hidden>
